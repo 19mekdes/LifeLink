@@ -396,7 +396,7 @@ export const sendSystemNotification = asyncHandler(async (req, res) => {
 
   const { title, message, type, roles, data } = req.body;
 
-  
+
   const where = { isActive: true };
   if (roles && roles.length > 0) {
     where.role = { in: roles };

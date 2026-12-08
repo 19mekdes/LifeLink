@@ -639,7 +639,6 @@ export const cancelRequest = asyncHandler(async (req, res) => {
     }
   });
 
-  // Notify blood bank
   if (existingRequest.bloodBankId) {
     await prisma.notification.create({
       data: {

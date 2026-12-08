@@ -355,7 +355,6 @@ export const getInventoryStats = asyncHandler(async (req, res) => {
     item => item.unitsAvailable === 0
   ).length;
 
-  // Blood type distribution
   const distribution = inventory.map(item => ({
     bloodType: item.bloodType,
     unitsAvailable: Number(item.unitsAvailable),

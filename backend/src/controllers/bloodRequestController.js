@@ -15,7 +15,8 @@ const findMatchingDonors = async (request) => {
         city: request.location,
         OR: [
           { lastDonationDate: null },
-          { lastDonationDate: {
+          {
+            lastDonationDate: {
               lt: new Date(Date.now() - 90 * 24 * 60 * 60 * 1000) // 90 days
             }
           }
@@ -72,14 +73,14 @@ export const createRequest = asyncHandler(async (req, res) => {
     throw new ApiError(400, 'Validation Error', errors.array());
   }
 
-  const { 
-    bloodType, 
-    unitsRequired, 
-    location, 
-    urgency, 
-    contactInformation, 
-    description, 
-    patientInfo 
+  const {
+    bloodType,
+    unitsRequired,
+    location,
+    urgency,
+    contactInformation,
+    description,
+    patientInfo
   } = req.body;
 
   const hospital = await prisma.hospital.findUnique({
@@ -197,7 +198,7 @@ export const createRequest = asyncHandler(async (req, res) => {
         </body>
         </html>
       `;
-      
+
       await sendEmail({
         to: bloodBank.user.email,
         subject: subject,
@@ -212,11 +213,11 @@ export const createRequest = asyncHandler(async (req, res) => {
   //  For CRITICAL_EMERGENCY or URGENT, notify matching donors
   if (urgency === 'CRITICAL_EMERGENCY' || urgency === 'URGENT') {
     const matchingDonors = await findMatchingDonors(request);
-    
+
     if (matchingDonors.length > 0) {
       // Create in-app notifications
       await createDonorNotifications(matchingDonors, request);
-      
+
       // Send email notifications to donors
       for (const donor of matchingDonors) {
         try {
@@ -545,7 +546,7 @@ export const cancelRequest = asyncHandler(async (req, res) => {
         </body>
         </html>
       `;
-      
+
       await sendEmail({
         to: existingRequest.bloodBank.user.email,
         subject: subject,
@@ -755,7 +756,7 @@ export const respondToRequest = asyncHandler(async (req, res) => {
         </body>
         </html>
       `;
-      
+
       await sendEmail({
         to: request.hospital.user.email,
         subject: subject,

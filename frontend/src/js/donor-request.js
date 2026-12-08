@@ -19,14 +19,13 @@ function getHospitalCoords(hospitalName) {
     if (hospitalCoordinates[hospitalName]) {
         return hospitalCoordinates[hospitalName];
     }
-    // Fuzzy match
     for (const [name, coords] of Object.entries(hospitalCoordinates)) {
         if (hospitalName.toLowerCase().includes(name.toLowerCase()) ||
             name.toLowerCase().includes(hospitalName.toLowerCase())) {
             return coords;
         }
     }
-    // Random offset from center for unknown hospitals
+   
     return {
         lat: DEFAULT_CENTER.lat + (Math.random() - 0.5) * 0.04,
         lng: DEFAULT_CENTER.lng + (Math.random() - 0.5) * 0.04
@@ -97,7 +96,6 @@ document.addEventListener("DOMContentLoaded", () => {
     function addHospitalMarkers(requests) {
         if (!map) return;
 
-        // Clear existing markers
         markers.forEach(m => map.removeLayer(m));
         markers = [];
 
@@ -157,7 +155,6 @@ document.addEventListener("DOMContentLoaded", () => {
             bounds.push([coords.lat, coords.lng]);
         });
 
-        // Fit map to show all markers
         if (bounds.length > 0) {
             map.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 });
         }

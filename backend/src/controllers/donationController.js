@@ -133,8 +133,6 @@ export const getDonationById = asyncHandler(async (req, res) => {
   if (!donation) {
     throw new ApiError(404, 'Donation record not found.');
   }
-
-  // Role-based boundary: Donors can only access their own records
   if (userRole === 'DONOR' && donation.donor.userId !== userId) {
     throw new ApiError(403, 'Unauthorized access to this donation record.');
   }
@@ -280,7 +278,7 @@ export const recordDonation = asyncHandler(async (req, res) => {
   );
 
   const result = await prisma.$transaction(async (tx) => {
-    // 1. Create Donation Record
+ 
     const donation = await tx.donation.create({
       data: {
         donorId,
@@ -680,7 +678,6 @@ export const updateDonationStatus = asyncHandler(async (req, res) => {
     throw new ApiError(400, `Donation status is already ${status}.`);
   }
 
-  // If transitioning from SCHEDULED -> COMPLETED, execute clinical updates
   if (status === 'COMPLETED' && existingDonation.status !== 'COMPLETED') {
     const completionDate = new Date();
     const nextEligible = new Date(

@@ -1087,7 +1087,7 @@ export const getSignupsStats = asyncHandler(async (req, res) => {
   const now = new Date();
 
   if (period === 'yearly') {
-    // Last 4 years
+
     for (let y = 3; y >= 0; y--) {
       const year = now.getFullYear() - y;
       labels.push(String(year));
@@ -1119,7 +1119,7 @@ export const getSignupsStats = asyncHandler(async (req, res) => {
       donorCounts.push(dnr);
     }
   } else if (period === 'weekly') {
-    // Last 12 weeks
+ 
     for (let w = 11; w >= 0; w--) {
       const weekStart = new Date(now.getTime() - (w + 1) * 7 * 24 * 60 * 60 * 1000);
       const weekEnd = new Date(now.getTime() - w * 7 * 24 * 60 * 60 * 1000);
@@ -1240,15 +1240,13 @@ export const getFulfillmentStats = asyncHandler(async (req, res) => {
       _sum: { unitsFulfilled: true }
     })
   ]);
-
-  // Get fulfilled + pending + cancelled per urgency
   const statusByUrgency = await prisma.bloodRequest.groupBy({
     by: ['urgency', 'status'],
     where,
     _count: { id: true }
   });
 
-  // Get avg turnaround per urgency (fulfilled only)
+ 
   let avgTurnaround;
   if (cutoff) {
     avgTurnaround = await prisma.$queryRaw`
@@ -1319,7 +1317,7 @@ export const getGeographicStats = asyncHandler(async (req, res) => {
     _count: { id: true }
   });
 
-  // Get hospitals by city
+
   const hospitalsByCity = await prisma.hospital.groupBy({
     by: ['city'],
     _count: { id: true }

@@ -9,7 +9,6 @@ export class ApiError extends Error {
   }
 }
 
-
 export const errorHandler = (err, req, res, next) => {
   console.error('❌ Error:', err);
 

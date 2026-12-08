@@ -16,12 +16,10 @@ router.post('/register', [
   body('password').isLength({ min: 6 }).withMessage('Password must be at least 6 characters'),
   body('phone').notEmpty().withMessage('Phone number is required'),
 
-  // Donor validations
   body('age').optional().isInt({ min: 16, max: 100 }).withMessage('Age must be between 16 and 100'),
   body('bloodType').optional().isIn(['A_POS', 'A_NEG', 'B_POS', 'B_NEG', 'AB_POS', 'AB_NEG', 'O_POS', 'O_NEG'])
     .withMessage('Invalid blood type'),
 
-  // Hospital validations
   body('hospitalName').optional().notEmpty().withMessage('Hospital name is required for hospital registration'),
   body('licenseNumber').optional().notEmpty().withMessage('License number is required for hospital registration')
 ], register);

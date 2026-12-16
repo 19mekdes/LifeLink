@@ -3,8 +3,8 @@ import api from './api.js';
 export const authApi = {
   /**
    * Register a new user
-   * @param {object} userData - User registration data
-   * @returns {Promise} Response
+   * @param {object} userData 
+   * @returns {Promise} 
    */
   register: async (userData) => {
     return api.post('/auth/register', userData);
@@ -12,9 +12,9 @@ export const authApi = {
 
   /**
    * Login user
-   * @param {string} email - User email
-   * @param {string} password - User password
-   * @returns {Promise} Response
+   * @param {string} email 
+   * @param {string} password 
+   * @returns {Promise} 
    */
   login: async (email, password) => {
     return api.post('/auth/login', { email, password });
@@ -22,7 +22,7 @@ export const authApi = {
 
   /**
    * Get current user profile
-   * @returns {Promise} Response
+   * @returns {Promise} 
    */
   getMe: async () => {
     return api.get('/auth/me');
@@ -30,7 +30,7 @@ export const authApi = {
 
   /**
    * Logout user
-   * @returns {Promise} Response
+   * @returns {Promise} 
    */
   logout: async () => {
     return api.post('/auth/logout');
@@ -54,8 +54,8 @@ export const authApi = {
 
   /**
    * Save authentication data
-   * @param {string} token - JWT token
-   * @param {object} user - User object
+   * @param {string} token 
+   * @param {object} user 
    */
   saveAuth: (token, user) => {
     api.saveAuth(token, user);

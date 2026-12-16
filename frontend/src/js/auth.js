@@ -28,7 +28,7 @@ function showToast(message, type = 'success') {
 const loginForm = document.getElementById('loginForm');
 
 if (loginForm) {
-  
+
     if (authApi.isAuthenticated()) {
         const user = authApi.getCurrentUser();
         if (user) {
@@ -65,12 +65,12 @@ if (loginForm) {
             console.log('Login response:', response);
 
             if (response.success && response.data) {
-               
+
                 authApi.saveAuth(response.data.token, response.data.user);
 
                 showToast(response.message || 'Login successful! 🎉', 'success');
 
-                
+
                 setTimeout(() => {
                     const dashboard = authApi.getDashboardUrl(response.data.user.role);
                     console.log('Redirecting to:', dashboard);
@@ -100,7 +100,7 @@ const registerForm = document.getElementById('registerForm');
 if (registerForm) {
     let selectedRole = 'DONOR';
 
-    
+
     const roleBtns = document.querySelectorAll('.role-btn');
     roleBtns.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -158,7 +158,7 @@ if (registerForm) {
             role: selectedRole
         };
 
-    
+
         if (selectedRole === 'DONOR') {
             const age = document.getElementById('age').value;
             const gender = document.getElementById('gender').value;

@@ -35,7 +35,7 @@ export async function withProgress(fn) {
 }
 
 export function initShell() {
- 
+
   if (!authApi.isAuthenticated()) {
     window.location.href = 'login.html';
     return null;
@@ -94,14 +94,14 @@ export function initShell() {
   window.addEventListener('resize', paintToggleIcon);
   sidebarClose?.addEventListener('click', closeDrawer);
   backdrop?.addEventListener('click', closeDrawer);
-  
+
   document.querySelectorAll('.nav-links a').forEach((link) => {
     link.addEventListener('click', () => {
       if (isMobile()) closeDrawer();
     });
   });
 
-  
+
   const toggle = document.getElementById('user-profile-toggle');
   const dropdown = document.getElementById('user-dropdown');
   toggle?.addEventListener('click', (e) => {
@@ -119,7 +119,7 @@ export function initShell() {
     try {
       await authApi.logout();
     } catch (e) {
-      
+
     } finally {
       authApi.clearAuth();
       window.location.href = 'login.html';

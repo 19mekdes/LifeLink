@@ -301,12 +301,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            
+
             localStorage.removeItem("token");
             localStorage.removeItem("user");
             localStorage.removeItem("lifelinkDonor");
 
-            
+
             window.location.href = "login.html";
 
         });

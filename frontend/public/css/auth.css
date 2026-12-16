@@ -170,7 +170,7 @@
   text-decoration: underline;
 }
 
-/* Password Toggle */
+
 .password-wrapper {
   position: relative;
 }
@@ -197,7 +197,7 @@
   color: var(--gray-600);
 }
 
-/* Test Credentials */
+
 .test-credentials {
   margin-top: 1.5rem;
   padding: 1rem;
@@ -430,7 +430,6 @@
   color: var(--gray-600);
 }
 
-/* Error message */
 .register-card .error-message {
   color: var(--primary);
   font-size: 0.875rem;
@@ -446,7 +445,6 @@
   display: block;
 }
 
-/* Responsive */
 @media (max-width: 480px) {
   .register-card .role-selector {
     flex-direction: column;

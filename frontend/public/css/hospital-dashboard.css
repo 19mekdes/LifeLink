@@ -344,7 +344,6 @@ body {
   transform: rotate(180deg);
 }
 
-/* ACCOUNT DROPDOWN */
 .account-dropdown {
   position: absolute;
   top: calc(100% + 12px);
@@ -869,8 +868,6 @@ tbody tr:hover {
   color: #d71920;
   border-bottom-color: #d71920;
 }
-
-/* hide/show settings sections */
 .settings-hidden {
   display: none;
 }

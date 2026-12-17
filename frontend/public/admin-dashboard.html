@@ -1027,8 +1027,6 @@
     const API_BASE = 'http://localhost:5000/api';
     let adminToken = (typeof localStorage !== 'undefined' ? (localStorage.getItem('token') || localStorage.getItem('auth_token')) : null);
     let pendingActionFn = null;
-
-    // Client-side authentication guard
     (function checkAuthGuard() {
       if (typeof window === 'undefined' || window.__TEST_ENV__) return;
       const isDevPreview = (['localhost', '127.0.0.1'].includes(window.location.hostname) || window.location.port !== '') && window.location.search.includes('preview=true');
@@ -1039,7 +1037,6 @@
       }
     })();
 
-    // Debounce utility for search & filter inputs
     function debounce(fn, delay = 300) {
       let timer = null;
       return function(...args) {
@@ -1050,7 +1047,6 @@
     const debouncedResetAndFilter = debounce((viewKey) => resetAndFilter(viewKey), 300);
     const debouncedHeaderSearch = debounce((q) => handleHeaderSearch(q), 300);
 
-    // Chart instances
     let inventoryChartInstance = null;
     let signupsChartInstance = null;
     let currentInventorySeries = 'all'; 
@@ -1077,8 +1073,6 @@
       total: 0,
       series: []
     };
-
-    // Active state cache
     let usersData = [...defaultUsers];
     let hospitalsData = [...defaultHospitals];
     let bloodBanksData = [...defaultBloodBanks];
@@ -1095,7 +1089,6 @@
     let currentStatsRange = 'today';
     let hospitalRankingSort = { key: null, asc: false };
 
-    // Pagination states per view
     const paginationState = {
       users:       { page: 1, limit: 5, total: defaultUsers.length, pages: Math.max(1, Math.ceil(defaultUsers.length / 5)) },
       hospitals:   { page: 1, limit: 5, total: defaultHospitals.length, pages: 1 },
@@ -1223,13 +1216,12 @@
         if (res.ok) {
           return await res.json();
         }
-        // API responded with 4xx/5xx
+       
         let body = {};
         try { body = await res.json(); } catch (_) {}
         console.warn(`[LifeLink] API error ${res.status} on ${endpoint}:`, body.message || res.statusText);
         return { success: false, _httpError: true, status: res.status, message: body.message || res.statusText, data: body.data || null };
       } catch (err) {
-        // Network/server unreachable
         console.warn(`[LifeLink] Network unreachable for ${endpoint}:`, err.message);
         return { success: false, offline: true, reason: err.message, endpoint };
       }
@@ -1344,7 +1336,7 @@
       if (viewName === 'reports') updateReportPreview();
       if (viewName === 'settings') loadAdminProfileInfo();
 
-      // On mobile, close sidebar after clicking nav item
+  
       if (window.innerWidth <= 1024) {
         closeMobileSidebar();
       }

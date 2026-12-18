@@ -321,18 +321,15 @@
       }
     </script>
 
-    <!-- ============ REGISTER SCRIPT ============ -->
     <script type="module">
       import authApi from "./js/api/authApi.js";
 
-      // ============ DOM ELEMENTS ============
       const registerForm = document.getElementById("registerForm");
       const registerBtn = document.getElementById("registerBtn");
       const formError = document.getElementById("formError");
       const toastContainer = document.getElementById("toastContainer");
       const togglePassword = document.getElementById("togglePassword");
 
-      // ============ ROLE SELECTION ============
       let selectedRole = "DONOR";
       const roleBtns = document.querySelectorAll(".role-btn");
       const donorFields = document.getElementById("donorFields");
@@ -359,7 +356,6 @@
         });
       });
 
-      // ============ TOAST FUNCTION ============
       function showToast(message, type = "success") {
         const toast = document.createElement("div");
         toast.className = `toast toast-${type}`;
@@ -379,8 +375,6 @@
           setTimeout(() => toast.remove(), 300);
         }, 4000);
       }
-
-      // ============ PASSWORD TOGGLE ============
       if (togglePassword) {
         const passwordInput = document.getElementById("password");
         togglePassword.addEventListener("click", () => {
@@ -394,7 +388,6 @@
         });
       }
 
-      // ============ REGISTER FORM SUBMIT ============
       registerForm.addEventListener("submit", async (e) => {
         e.preventDefault();
 

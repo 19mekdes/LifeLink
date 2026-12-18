@@ -80,7 +80,6 @@
                     </button>
                 </form>
 
-                <!-- Footer -->
                 <div class="auth-footer">
                     Don't have an account? <a href="register.html">Register
                         here</a>
@@ -133,7 +132,6 @@
             });
         });
 
-        // ============ TOAST FUNCTION ============
         function showToast(message, type = 'success') {
             const toast = document.createElement('div');
             toast.className = `toast toast-${type}`;
@@ -160,7 +158,6 @@
             });
         }
 
-        // ============ CHECK AUTH STATUS ============
         if (authApi.isAuthenticated()) {
             const user = authApi.getCurrentUser();
             if (user) {
@@ -170,8 +167,6 @@
                 authApi.clearAuth();
             }
         }
-
-        // ============ REMEMBER ME FUNCTIONALITY ============
     
         const savedEmail = localStorage.getItem('rememberedEmail');
         if (savedEmail) {
@@ -187,7 +182,6 @@
             }
         });
 
-        // ============ LOGIN FORM SUBMIT ============
         loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             
@@ -242,7 +236,6 @@
             }
         });
 
-        // ============ CLEAR ERROR ON INPUT ============
         emailInput.addEventListener('input', () => {
             emailInput.classList.remove('error');
             formError.classList.remove('show');
@@ -253,7 +246,6 @@
             formError.classList.remove('show');
         });
 
-        // ============ ENTER KEY SUPPORT ============
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
                 const activeElement = document.activeElement;

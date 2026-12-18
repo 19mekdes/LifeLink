@@ -16,11 +16,7 @@
 
 </head>
 <body>
-
-  <!-- Mobile overlay — tap to close sidebar -->
   <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeMobileSidebar()" aria-hidden="true"></div>
-
-  <!-- ── Sidebar ── -->
   <aside class="sidebar" id="sidebar" aria-label="Main navigation">
     <div class="sidebar-header">
       <button
@@ -111,7 +107,6 @@
         <span>Reports & Export</span>
       </button>
 
-      <!-- Group 3: Administration -->
       <div class="nav-divider"></div>
       <div class="nav-section-label">Administration</div>
 
@@ -136,11 +131,7 @@
       </div>
     </div>
   </aside>
-
-  <!-- ── Main Content ── -->
   <div class="main-wrapper" id="main-wrapper">
-
-    <!-- Top Bar -->
     <header class="top-header">
       <div class="top-header-left">
         <button
@@ -201,10 +192,8 @@
       </div>
     </header>
 
-    <!-- Page Body -->
     <main class="page-container">
 
-      <!-- Page Header -->
       <section class="page-header-section">
         <h1 class="page-title" id="page-title-heading">Dashboard</h1>
         <p class="page-subtitle" id="welcome-message">Welcome back to LifeLink Operations Center.</p>
@@ -220,10 +209,8 @@
           <button type="button" class="time-range-btn active" id="db-trange-alltime" onclick="setDashboardTimeframe('alltime')">All Time</button>
         </div>
 
-        <!-- Dynamic Critical Alert Banner -->
         <div id="critical-alert-banner-container" style="display:none;margin-bottom:1.5rem;"></div>
 
-        <!-- 6 Summary KPI Cards -->
         <div class="stat-grid">
           <div class="stat-card">
             <div class="stat-icon-wrap stat-icon-purple">
@@ -291,8 +278,6 @@
             </div>
           </div>
         </div>
-
-        <!-- ── TWO INTERACTIVE CHARTS ── -->
         <div class="charts-grid">
           <div class="chart-panel">
             <div class="chart-header">
@@ -311,7 +296,6 @@
             </div>
           </div>
 
-          <!-- Chart B: Pie / Doughnut Chart — Blood Request Types Breakdown -->
           <div class="chart-panel">
             <div class="chart-header">
               <h2 class="chart-title">Request Types Breakdown</h2>
@@ -323,7 +307,6 @@
           </div>
         </div>
 
-        <!-- ── Recent Requests & Recent Actions Section ── -->
         <div class="dashboard-mid-grid">
           <div class="card-panel">
             <div class="card-panel-header">
@@ -333,7 +316,7 @@
             <div class="recent-actions-list" id="dashboard-recent-feed"></div>
           </div>
 
-          <!-- Recent Actions (Audit Logs) Feed -->
+      
           <div class="card-panel">
             <div class="card-panel-header">
               <h2 class="card-panel-title">Recent Admin Actions</h2>
@@ -343,7 +326,6 @@
           </div>
         </div>
 
-        <!-- Urgent Blood Requests Table -->
         <div class="card-panel" style="margin-bottom:2rem;">
           <div class="card-panel-header">
             <h2 class="card-panel-title">Active Blood Requests Overview</h2>
@@ -912,8 +894,6 @@
             </div>
           </form>
         </div>
-
-        <!-- Audit Trail Table -->
         <div class="data-card">
           <div class="data-card-header">
             <div class="data-card-title-group">
@@ -1020,7 +1000,6 @@
     </div>
   </div>
 
-  <!-- Toast Container -->
   <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="false"></div>
 
   <script>
